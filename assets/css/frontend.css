@@ -1,0 +1,491 @@
+/*
+ * Styles du frontend : bouton flottant et coquille du modal.
+ */
+
+/* Variables de couleur, centralisées ici pour être réutilisées partout. */
+:root {
+	--jtpa-primary-color: #5C7A3A;
+	--jtpa-primary-color-hover: #36502D;
+	--jtpa-text-on-primary: #FFFFFF;
+	--jtpa-focus-outline: #E5E9A4;
+	--jtpa-disabled-bg: #7C8B6B;
+	--jtpa-error-color: #c62828;
+	--jtpa-text-secondary: #555555;
+	--jtpa-border-color: #cccccc;
+	--jtpa-close-icon-color: #36502D;
+	--jtpa-close-icon-hover: #1A2B15;
+	--jtpa-cta-bg: #1A2B15;
+	--jtpa-cta-text: #E5E9A4;
+	--jtpa-badge-confidence-bg: #E5E9A4;
+	--jtpa-badge-confidence-text: #1A2B15;
+	--jtpa-badge-healthy-bg: #EAF3DE;
+	--jtpa-badge-healthy-text: #27500A;
+	--jtpa-warning-bg: #FAECE7;
+	--jtpa-warning-text: #712B13;
+	--jtpa-warning-icon: #D85A30;
+	--jtpa-dropzone-border: #92A55C;
+	--jtpa-dropzone-bg: #F7F8F0;
+	--jtpa-section-label-color: #36502D;
+}
+
+/* Force TOUS les éléments marqués "hidden" à l'intérieur du modal à être
+   réellement masqués, quelle que soit l'agressivité du CSS du thème actif
+   (certains thèmes, comme Hello Elementor, appliquent des règles globales
+   sur label/input/button qui écrasent silencieusement l'effet natif de
+   l'attribut "hidden"). Protection systémique plutôt que des correctifs au
+   cas par cas sur chaque élément concerné. */
+.jtpa-modal-inner [hidden] {
+	display: none !important;
+}
+
+/* Le bouton flottant, toujours visible en bas à droite de l'écran. */
+.jtpa-float-button {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 9999;
+	padding: 14px 20px;
+	border: none;
+	border: none !important;
+	border-radius: 33px !important;
+	background-color: var( --jtpa-primary-color ) !important;
+	color: var( --jtpa-text-on-primary ) !important;
+	font-size: 16px;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba( 0, 0, 0, 0.2 );
+	transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+	font-family: 'Poppins', sans-serif;
+}
+
+.jtpa-float-button.jtpa-position-bottom-left {
+	right: auto;
+	left: 20px;
+}
+
+.jtpa-float-button.jtpa-position-bottom-center {
+	right: auto;
+	left: 50%;
+	transform: translateX( -50% );
+}
+
+/* Au survol, on assombrit légèrement le bouton. */
+.jtpa-float-button:hover {
+	background-color: var( --jtpa-primary-color-hover ) !important;
+	box-shadow: 0 4px 12px rgba( 0, 0, 0, 0.25 );
+}
+
+/* Au focus clavier, on affiche un contour bien visible (accessibilité). */
+.jtpa-float-button:focus-visible {
+	outline: 3px solid var( --jtpa-focus-outline );
+	outline-offset: 2px;
+}
+
+/* Le conteneur du modal est caché par défaut. */
+.jtpa-modal {
+	display: none;
+}
+
+/* Quand la classe "ouverte" est ajoutée par le JavaScript, le modal devient un
+   overlay plein écran qui centre sa boîte de contenu. */
+.jtpa-modal.jtpa-modal-open {
+	display: flex;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 10000;
+	background-color: rgba( 0, 0, 0, 0.5 );
+	align-items: center;
+	justify-content: center;
+}
+
+/* La boîte blanche qui contient le formulaire d'analyse. */
+.jtpa-modal-inner {
+	position: relative;
+	background-color: #ffffff;
+	border-radius: 12px;
+	padding: 32px;
+	width: 100%;
+	max-width: 480px;
+	max-height: 90vh;
+	overflow-y: auto;
+	font-family: 'Poppins', sans-serif;
+}
+
+/* Le bouton de fermeture, en haut à droite de la boîte. */
+.jtpa-modal-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	min-width: 32px;
+	min-height: 32px;
+	padding: 4px 8px;
+	background-color: transparent !important;
+	border: none;
+	border: none !important;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+	color: var( --jtpa-close-icon-color ) !important;
+	border-radius: 33px !important;
+}
+
+.jtpa-modal-close:hover {
+	color: var( --jtpa-close-icon-hover ) !important;
+}
+
+.jtpa-modal-close:focus-visible {
+	outline: 3px solid var( --jtpa-focus-outline );
+	outline-offset: 2px;
+}
+
+/* L'en-tête du modal : icône + titre. */
+.jtpa-modal-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+/* Le pastille d'icône dans l'en-tête, le SVG hérite de sa couleur via currentColor. */
+.jtpa-header-icon {
+	width: 38px;
+	height: 38px;
+	border-radius: 10px;
+	background: var( --jtpa-primary-color );
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var( --jtpa-text-on-primary );
+}
+
+/* Le titre du modal. */
+#jtpa-modal-title {
+	font-weight: 700 !important;
+	color: var( --jtpa-primary-color-hover ) !important;
+	margin: 0;
+}
+
+/* Le paragraphe d'introduction, dans une couleur légèrement atténuée. */
+.jtpa-modal-intro {
+	color: var( --jtpa-text-secondary );
+	font-size: 14px;
+	margin-bottom: 16px;
+}
+
+/* Technique standard d'accessibilité : l'élément reste focusable au clavier
+   mais invisible à l'écran. */
+.jtpa-visually-hidden-input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect( 0, 0, 0, 0 );
+	white-space: nowrap;
+	border: 0;
+}
+
+/* La zone de dépôt de fichier, cliquable sur toute sa surface via le label. */
+.jtpa-dropzone-label {
+	display: block;
+	border: 1.5px dashed var( --jtpa-dropzone-border );
+	border-radius: 14px;
+	padding: 24px 16px;
+	text-align: center;
+	background: var( --jtpa-dropzone-bg );
+	cursor: pointer;
+	transition: border-color 0.2s;
+}
+
+.jtpa-visually-hidden-input:focus-visible + .jtpa-dropzone-label {
+	outline: 3px solid var( --jtpa-focus-outline );
+	outline-offset: 2px;
+}
+
+.jtpa-dropzone-label.jtpa-dropzone-has-file {
+	border-style: solid;
+	border-color: var( --jtpa-primary-color );
+}
+
+.jtpa-dropzone-icon {
+	color: var( --jtpa-primary-color );
+	display: block;
+	margin-bottom: 8px;
+}
+
+.jtpa-dropzone-text {
+	display: block;
+	font-weight: 600;
+	font-size: 14px;
+	color: var( --jtpa-primary-color-hover );
+	margin-bottom: 4px;
+}
+
+.jtpa-dropzone-hint {
+	display: block;
+	font-size: 12px;
+	color: var( --jtpa-text-secondary );
+}
+
+/* La zone d'erreur liée au fichier choisi. */
+.jtpa-file-error {
+	color: var( --jtpa-error-color );
+	font-size: 13px;
+	margin-bottom: 8px;
+}
+
+/* L'aperçu de la photo sélectionnée. */
+.jtpa-preview-container img {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	max-height: 240px;
+	object-fit: contain;
+	border-radius: 8px;
+	margin-bottom: 16px;
+}
+
+/* Le bouton d'envoi du formulaire, même famille que le bouton flottant. */
+.jtpa-submit-button {
+	width: 100% !important;
+	padding: 14px 20px;
+	border: none;
+	border: none !important;
+	border-radius: 33px !important;
+	background-color: var( --jtpa-primary-color ) !important;
+	color: var( --jtpa-text-on-primary ) !important;
+	font-size: 16px;
+	cursor: pointer;
+	transition: background-color 0.2s ease-in-out;
+}
+
+.jtpa-submit-button:hover:not( :disabled ) {
+	background-color: var( --jtpa-primary-color-hover ) !important;
+}
+
+.jtpa-submit-button:focus-visible {
+	outline: 3px solid var( --jtpa-focus-outline );
+	outline-offset: 2px;
+}
+
+/* Tant qu'aucune photo valide n'est choisie, le bouton reste désactivé et grisé. */
+.jtpa-submit-button:disabled {
+	background-color: var( --jtpa-disabled-bg ) !important;
+	color: var( --jtpa-text-on-primary ) !important;
+	border: none !important;
+	cursor: not-allowed;
+}
+
+/* Le message de prudence rappelant que l'analyse reste indicative. */
+.jtpa-caution {
+	font-size: 12px;
+	color: var( --jtpa-text-secondary );
+	font-style: italic;
+	margin-top: 12px;
+}
+
+/* Le message d'appel à l'action vers Jardin Tropical. */
+.jtpa-cta {
+	margin-top: 16px;
+	padding: 12px;
+	background-color: var( --jtpa-cta-bg );
+	color: var( --jtpa-cta-text );
+	border-radius: 8px;
+	font-size: 14px;
+}
+
+/* Le bloc nom (titre + nom scientifique) du résultat. */
+.jtpa-result-name-block {
+	margin-bottom: 14px;
+	text-align: center;
+}
+
+.jtpa-result-title {
+	font-weight: 700;
+	font-size: 17px;
+	color: var( --jtpa-primary-color-hover );
+	margin: 0;
+}
+
+.jtpa-result-latin {
+	font-size: 12px;
+	font-style: italic;
+	color: var( --jtpa-text-secondary );
+	margin: 2px 0 0;
+}
+
+/* La rangée de badges (confiance, état de santé). */
+.jtpa-badges-row {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	justify-content: center;
+	margin-bottom: 16px;
+}
+
+.jtpa-badge {
+	font-size: 12px;
+	font-weight: 600;
+	padding: 5px 11px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.jtpa-badge-confidence {
+	background: var( --jtpa-badge-confidence-bg );
+	color: var( --jtpa-badge-confidence-text );
+}
+
+.jtpa-badge-healthy {
+	background: var( --jtpa-badge-healthy-bg );
+	color: var( --jtpa-badge-healthy-text );
+}
+
+.jtpa-badge-warning {
+	background: var( --jtpa-warning-bg );
+	color: var( --jtpa-warning-text );
+}
+
+.jtpa-badge-neutral {
+	background: var( --jtpa-border-color );
+	color: var( --jtpa-text-secondary );
+}
+
+/* Le petit label de section (au-dessus des problèmes ou des conseils). */
+.jtpa-section-label {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-weight: 700;
+	color: var( --jtpa-section-label-color );
+	margin: 0 0 8px;
+}
+
+/* Une carte de problème détecté. */
+.jtpa-problem-card {
+	background: var( --jtpa-warning-bg );
+	border-radius: 10px;
+	padding: 12px 14px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.jtpa-problem-card p {
+	font-size: 14px;
+	color: var( --jtpa-warning-text );
+	margin: 0;
+}
+
+.jtpa-problem-icon {
+	color: var( --jtpa-warning-icon );
+	flex-shrink: 0;
+	display: flex;
+}
+
+/* Un conseil d'entretien. */
+.jtpa-advice-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.jtpa-advice-item p {
+	font-size: 14px;
+	color: var( --jtpa-text-secondary );
+	margin: 0;
+	line-height: 1.5;
+}
+
+.jtpa-advice-icon {
+	color: var( --jtpa-primary-color );
+	flex-shrink: 0;
+	margin-top: 2px;
+	display: flex;
+}
+
+/* Message affiché quand aucune plante n'a été détectée sur la photo. */
+.jtpa-no-plant-message {
+	text-align: center;
+	font-size: 14px;
+	color: var( --jtpa-text-secondary );
+	padding: 20px 0;
+}
+
+/* Une fois le résultat affiché, l'aperçu photo est réduit pour laisser la
+   place au résultat. */
+.jtpa-preview-container.jtpa-preview-compact {
+	text-align: center;
+}
+
+.jtpa-preview-container.jtpa-preview-compact img {
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	object-fit: cover;
+	margin: 0 auto 12px;
+}
+
+/* Le bouton qui permet de recommencer une nouvelle analyse sans fermer le modal. */
+.jtpa-reset-button {
+	width: 100%;
+	margin-top: 16px;
+	padding: 12px;
+	border-radius: 33px !important;
+	background: transparent;
+	background-color: transparent !important;
+	border: 1px solid var( --jtpa-primary-color ) !important;
+	color: var( --jtpa-primary-color ) !important;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.jtpa-reset-button:hover {
+	background-color: var( --jtpa-primary-color ) !important;
+	color: var( --jtpa-text-on-primary ) !important;
+}
+
+.jtpa-reset-button:focus-visible {
+	outline: 3px solid var( --jtpa-focus-outline );
+}
+
+/* Aligne proprement l'icône et le texte à l'intérieur de ces deux boutons. */
+.jtpa-submit-button,
+.jtpa-reset-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+/* Sur petit écran, on réduit un peu le bouton pour ne jamais déborder. */
+@media ( max-width: 600px ) {
+	.jtpa-float-button {
+		bottom: 12px;
+		right: 12px;
+		padding: 12px 16px;
+		font-size: 14px;
+	}
+
+	.jtpa-float-button.jtpa-position-bottom-left {
+		left: 12px;
+	}
+
+	.jtpa-float-button.jtpa-position-bottom-center {
+		left: 50%;
+	}
+
+	.jtpa-modal-inner {
+		width: calc( 100% - 24px );
+		max-width: none;
+		margin: 12px;
+		padding: 20px;
+	}
+}
