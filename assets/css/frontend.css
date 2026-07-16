@@ -162,6 +162,7 @@
 
 /* Le titre du modal. */
 #jtpa-modal-title {
+	font-size: 25px !important;
 	font-weight: 700 !important;
 	color: var( --jtpa-primary-color-hover ) !important;
 	margin: 0;
